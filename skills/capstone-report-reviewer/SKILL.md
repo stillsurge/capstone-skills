@@ -9,7 +9,7 @@ examples_en:
   - "Review my capstone report chapter structure"
   - "How do I organize test data credibly?"
   - "My similarity score is too high - what should I check?"
-version: "1.0.0"
+version: "1.1.1"
 display_name: "Capstone Report Structure Reviewer (Embedded)"
 display_name_en: "Capstone Report Structure Reviewer (Embedded)"
 displayName: "Capstone Report Structure Reviewer (Embedded)"
@@ -180,6 +180,16 @@ A good embedded report structure is not format decoration — it is **the mirror
 | Rig photos | Well lit, key modules visible, annotation lines welcome | Messy desk background (impression damage) |
 
 **Redraw every figure yourself** (draw.io / Visio / Inkscape) — it avoids similarity hits and forces you to understand each figure. Every figure must survive "why does this look this way?"
+
+## Test-Case Table: Customizable Columns (don't fight the template)
+
+The minimal test-case table is five columns (case / input / expected / measured / verdict) — that's the evidence chain, **not a rigid format**. Users may add or rename columns for their topic; common extensions:
+
+- **Test environment / instruments**: answers "what did you measure it with" on the spot at the defense.
+- **Boundary conditions**: lists extreme operating cases separately, reads as engineering rigor.
+- **Data source**: links to the raw logs in the report appendix, traceable.
+
+**One rule when renaming or adding columns**: row one must always keep the chain *input → expected → measured → verdict*; never bury the "measured" column for looks. When the user renames columns, regenerate the affected section text against their new headers — a renamed column must never break the table format.
 
 ## Pre-Submission Checklist
 

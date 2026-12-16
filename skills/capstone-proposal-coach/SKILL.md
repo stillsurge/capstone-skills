@@ -9,7 +9,7 @@ examples_en:
   - "My capstone topic is an automatic plant-watering system, proposal due Dec 20 - help me build the framework"
   - "How do I structure the literature review section?"
   - "What will the panel ask in my proposal defense?"
-version: "1.0.0"
+version: "1.1.1"
 display_name: "Capstone Proposal Coach (Embedded)"
 display_name_en: "Capstone Proposal Coach (Embedded)"
 displayName: "Capstone Proposal Coach"
@@ -132,7 +132,15 @@ Output:
 1. **System block diagram** (mermaid or text hierarchy): sensing layer (sensors) → control layer (MCU) → actuation layer (relays / motors / display) → remote layer (WiFi module / cloud / app), data flow in one sentence
 2. **Hardware/software task table**: per module — STM32-side drivers/algorithms, comms protocol (UART/I2C/SPI/AT commands), who owns the remote side (mobile app / host PC / cloud)
 3. **2–3 key technical points**: this is what the proposal panel actually listens for — each written as "problem → conventional fix → this project's approach" (e.g. soil-moisture reading drift → averaging + calibration → sliding-window mean + two-point calibration)
-4. **Risk fallback**: for the most likely blocker module, a degraded-mode plan (connectivity won't integrate → local OLED display + button interaction first, preserving the demo baseline)
+4. **Component comparison table (2–3 candidate options)** — a scoring point in the proposal and directly reusable in the report: for the topic's key components (main MCU, core sensor/actuator), list 2–3 candidates compared on three axes (cost / capability / development difficulty), then give a recommendation with reasons. Example:
+
+| Candidate | Cost | Capability | Dev difficulty | Why recommended |
+|----------|------|-----------|----------|----------|
+| STM32F103C8T6 | ~$2 | 72 MHz Cortex-M3, common peripherals suffice | ★ | Most tutorials and example code; safe first pick |
+| GD32F303 | ~$1.5 | Pin-compatible clone, slightly higher clock | ★ | Drop-in domestic substitute |
+| ESP32-S3 | ~$2.5 | WiFi/BLE built in + AI instruction extensions | ★★ | Prefer when networking or voice is required |
+
+5. **Risk fallback**: for the most likely blocker module, a degraded-mode plan (connectivity won't integrate → local OLED display + button interaction first, preserving the demo baseline)
 
 ### Mode 3: schedule (backward-planned milestones)
 

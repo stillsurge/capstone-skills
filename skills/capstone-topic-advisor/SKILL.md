@@ -9,7 +9,7 @@ examples_en:
   - "I have an STM32 board and a $50 budget - suggest capstone project topics"
   - "Is a line-following robot too cliche for my final year project? How to improve it?"
   - "Check if my capstone topic is feasible within one semester"
-version: "1.0.0"
+version: "1.1.1"
 display_name: "Capstone Topic Advisor (Embedded)"
 display_name_en: "Capstone Topic Advisor (Embedded)"
 displayName: "Capstone Topic Advisor (Embedded)"
@@ -101,6 +101,8 @@ These are **priors from the builder's own cohort experience, not a study** (colu
 | 6 | Host-PC + MCU pair | STM32 + Python/Qt/C# dashboard: data acquisition + monitoring platform | ★★★ | $20–35 | ★★★ | High (shows engineering maturity) | Good | Underrated: few students can write a decent host-side app |
 | 7 | Motion control | Balance robot, inverted pendulum, gimbal, BLDC | ★★★★ | $30–50 | ★★★ | Good (great story) | Medium | PID tuning time is unpredictable (one night to two weeks) |
 | 8 | Signal processing / biomedical | Filter design, high-precision heart-rate capture, smart pill box | ★★★ | $15–35 | ★★★ | Medium | Medium | Medical red line: no diagnostic functionality (regulated medical device territory) |
+
+**Price volatility warning**: all BOM figures in this table are estimates from when it was written. Component prices swing hard (shortage waves, exchange rates, channel differences can each move 30%+). Whenever you deliver a BOM budget, always attach one line: "these are estimates — re-check live prices on LCSC/Taobao/Digi-Key before ordering." Never present table figures as a quote.
 
 **Rules for using the table**:
 - Before generating topics, ask/infer which 2–3 categories fit the user (existing hardware, skill self-assessment, defense ambition). Don't spread evenly across all eight.

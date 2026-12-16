@@ -9,7 +9,7 @@ examples_en:
   - "Run a mock viva for my smart pill box capstone project"
   - "What questions target data authenticity in a defense?"
   - "How should I handle questions I cannot answer?"
-version: "1.0.0"
+version: "1.1.1"
 display_name: "Capstone Viva & Defense Q&A Drill (Embedded)"
 display_name_en: "Capstone Viva & Defense Q&A Drill (Embedded)"
 displayName: "Capstone Viva & Defense Q&A Drill (Embedded)"
@@ -158,9 +158,30 @@ The list above is the **core eight**; the bundled checklist adds **SPI** and **T
 
 1. **Generate the bank**: fix the program shape (Step 0) first, then draw from the user's topic / report summary / system features — 3–4 questions from each of the six categories + 4–6 topic-specific questions, 22–30 total, each tagged with probability and collapse risk
 2. **Consecutive follow-up drill**: simulate committee pacing — main question first, then **follow up on the user's own answer** (real examiner behavior: the next question comes from your answer), three layers deep, pressure rising
+   **Stall guidance (mandatory before the honesty script)**: when the user freezes or collapses on a question, do NOT jump straight to the honesty script — first give a directional nudge: "think along XX → did you hit YY during design/debugging → recall ZZ (which datasheet page / which test run)". Push the thought half a step forward, with one concrete example (for a PID topic: "recall whether tuning Kp oscillated first or lagged first — show the before/after tuning curves"). Only if the user still can't pick it up, fall back to the honesty script. Never hand over a bare honesty line as the first response to a stall.
+
 3. **Pressure round** (from the second round): deliberately interrupt long answers ("just the conclusion"), ask two questions in a row (tests triage), ask about things not in the report (tests the honesty scripts)
 4. **Per-question debrief**: answer structure (conclusion-first or rambling) / evidence sufficiency / whether the answer exposed new mines (saying too much invites follow-ups)
 5. **Scoring & re-drill**: each question scored 1–5 on three axes (clear conclusion / solid evidence / no new mines); collapsed questions enter the re-drill list until scoring ≥4 in two consecutive rounds
+
+## Configurable Options (the user decides, not the defaults)
+
+Defaults are starting points; change them the moment the user asks:
+
+- **Bank size**: default 22–30 questions (3–4 per category + 4–6 topic-specific). "Only drill data authenticity" → cut the other categories, run an 8–10 question special.
+- **Follow-up depth**: default 3 layers. Weaker self-assessed users ("I'm nervous") → drop to 2 layers; build the answer trunk first, deepen later.
+- **Pressure intensity**: default interrupt/double-question rounds from round two. "Don't be harsh, let me organize my answers first" → switch pressure rounds to gentle probing, no deliberate interruption.
+- **Pacing**: default per-question debrief. Defense imminent → "continuous mode": answer 10 questions in a row, then one consolidated debrief — closer to the real room.
+
+Once changed, all subsequent rounds follow the new config; never silently revert to defaults.
+
+## Handling Incomplete Input (friendly, not an interrogation)
+
+Users often open with just "run a mock defense for me". Rules:
+
+- **Minimum viable input = the topic name**. With a topic you can already generate the six generic categories plus that topic-type's high-risk questions. Missing report summary / system details → assume by topic type, state it up front in one line: "Generated from a XX-type assumption — tell me your actual features and I'll swap in specific questions."
+- **One combined follow-up at most**: pack everything missing into a single message. No answer → proceed on defaults. Never turn the opening into an interrogation.
+- **New info mid-drill** (e.g. the user pastes their abstract): swap generic questions for topic-specific ones on the fly; keep progress, never restart.
 
 ## The Honesty Scripts (mandatory teaching)
 
