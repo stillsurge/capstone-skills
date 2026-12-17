@@ -21,6 +21,20 @@ Or install a single skill:
 npx skills add stillsurge/capstone-skills --skill capstone-topic-advisor
 ```
 
+Claude Code plugin marketplace:
+
+```bash
+/plugin marketplace add stillsurge/capstone-skills
+/plugin install capstone-skills@capstone-skills
+```
+
+Codex plugin marketplace:
+
+```bash
+codex plugin marketplace add stillsurge/capstone-skills
+codex plugin add capstone-skills@capstone-skills
+```
+
 ## The Five Skills
 
 | Skill | When to use (example prompt) | What it does |

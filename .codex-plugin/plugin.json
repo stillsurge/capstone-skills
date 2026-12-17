@@ -1,0 +1,39 @@
+{
+  "name": "capstone-skills",
+  "version": "1.1.2",
+  "description": "Capstone Skills for Embedded Engineering：5 个面向电子信息/嵌入式专业毕业设计的辅导技能（选题、开题、报告审查、答辩演示、口试准备），只教方法、只做审查、绝不代写，强制学术诚信与证据分级。",
+  "author": {
+    "name": "fangcun"
+  },
+  "homepage": "https://github.com/stillsurge/capstone-skills",
+  "repository": "https://github.com/stillsurge/capstone-skills",
+  "license": "MIT",
+  "keywords": [
+    "capstone",
+    "fyp",
+    "dissertation",
+    "embedded",
+    "academic-integrity",
+    "coaching"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Capstone Skills",
+    "shortDescription": "5 coaching skills for embedded capstone projects",
+    "longDescription": "面向电子信息/嵌入式专业毕业设计的 5 个辅导技能：选题、开题、报告审查、答辩演示与口试准备。只教方法、只做审查、绝不代写，强制学术诚信与证据分级。",
+    "developerName": "fangcun",
+    "category": "Education & Research",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/stillsurge/capstone-skills",
+    "logo": "./.claude-plugin/icon.png",
+    "brandColor": "#38D6A9",
+    "defaultPrompt": [
+      "用 capstone-topic-advisor 帮我从预算和开发板出发选一个毕设题目。",
+      "用 capstone-report-reviewer 审查我的报告测试章节证据链。",
+      "用 capstone-viva-prep 带我做一次口试模拟。"
+    ]
+  }
+}

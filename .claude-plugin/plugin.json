@@ -1,0 +1,17 @@
+{
+  "name": "capstone-skills",
+  "version": "1.1.2",
+  "description": "Capstone Skills for Embedded Engineering：5 个面向电子信息/嵌入式专业毕业设计的辅导技能（选题、开题、报告审查、答辩演示、口试准备），只教方法、只做审查、绝不代写，强制学术诚信与证据分级。",
+  "author": {
+    "name": "fangcun"
+  },
+  "license": "MIT",
+  "keywords": [
+    "capstone",
+    "fyp",
+    "dissertation",
+    "embedded",
+    "academic-integrity",
+    "coaching"
+  ]
+}

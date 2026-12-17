@@ -1,0 +1,20 @@
+{
+  "name": "capstone-skills",
+  "interface": {
+    "displayName": "Capstone Skills"
+  },
+  "plugins": [
+    {
+      "name": "capstone-skills",
+      "source": {
+        "source": "local",
+        "path": "."
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Research"
+    }
+  ]
+}
