@@ -1,54 +1,95 @@
-# Capstone Presentation Coach (Embedded)
+# Capstone Presentation Coach
 
-Build a defense deck for the examiner's eyes — they spend under 30 seconds per slide.
+Design a defense deck for examiners who give each slide under 30 seconds — with timed budget checks.
 
-Part of the **Capstone Mentor suite** for engineering students (embedded / electronics / mechatronics / IoT).
+Part of the **Capstone Mentor suite** for engineering students (embedded / electronics / mechatronics / IoT). This package also works standalone.
 
 ## What it does
 
-Reviewer-perspective 8-12 slide structure scaled to your time slot, low-text high-figure rules (max 5 bullets, 50%+ figures, font minimums), testing plus live demo taking at least 35% of time, per-topic-type emphasis, a probability-ordered live-demo anti-failure checklist, and backup-slide tactics for predictable examiner questions.
+Reviewer-perspective 8–12 slide structure (10-minute default totals 550s leaving a 50s buffer, testing+demo 43.6%), per-topic emphasis, visual and density rules, live-demo anti-failure checklist and backup slides, plus `scripts/deck_check.py` for offline outline checks.
+
+## Scope & Boundaries
+
+We coach structure, timing, questions and consistency — **we never ghostwrite assessed prose, never fabricate data or references, and never promise a passing grade**. Your institution's AI policy tier (Prohibited / Allowed-with-disclosure / Encouraged) and official template always govern.
 
 ## Requirements
 
-- An AI agent that supports Agent Skills (OpenClaw, Claude, WorkBuddy, etc.)
-- No API keys, no binaries, no network access required — pure instruction skill
+Python 3.8+ standard library only for `scripts/deck_check.py` (optional). Never produces `.pptx` files.
 
 ## Install
 
-The zip is **flat** (`SKILL.md` sits at the archive root), so unzip it *into a folder named after the skill* — not into the skills directory itself:
+The zip is **flat** (`SKILL.md` at the archive root). Unzip it into a dedicated folder inside your agent's skills directory:
 
 ```bash
-unzip capstone-presentation-coach-1.0.0.zip -d ~/.qoder/skills/capstone-presentation-coach/
+unzip capstone-presentation-coach-1.4.0.zip -d <skills-root>/capstone-presentation-coach/
 ```
 
-Any agent root works (`~/.qoder/skills/`, `~/.claude/skills/`, or a project-level `skills/`). The loader looks for `<skills-root>/<name>/SKILL.md`; extracting the loose files straight into the skills root puts `SKILL.md` one level too high and **the skill will not load**. Restart the session afterwards.
+For example `<skills-root>` can be `~/.claude/skills` or your agent's configured skills folder. Restart the session so the loader picks up `<skills-root>/capstone-presentation-coach/SKILL.md`.
 
-## Usage
+## Self-Test & Real Output Examples
 
-- **collect → outline** — answer a few questions (topic, time limit, demo feasibility, topic type), get a per-slide outline with time allocation
-- **script** — demo narration script with contingency plans
-- **backup** — backup-slide list answering the questions examiners WILL ask
-- **rehearse** — rehearsal checklist with stopwatch points
+Run from the unzipped skill folder:
 
-## What it will NOT do
+Command:
 
-- It will not write your report/proposal for you (academic integrity by design)
-- It will not fabricate data, references, or test results
-- It will not promise a passing grade — the final call is always your supervisor's
+```bash
+python scripts/deck_check.py --demo --max-words 90 --lang en
+```
 
-## Academic Integrity
+Real output (exit code 0):
 
-This skill is designed to keep you compliant with university AI policies (three-tier: Prohibited / Allowed-with-disclosure / Encouraged). It marks everything you must do yourself with [FILL IN] / [VERIFY] / [SUPERVISOR] tags and supports AI Use Declaration drafting.
+```text
+# Defense Deck Outline Offline Check Report
+
+## Outline file: examples/demo_deck_outline_en.md (Slides parsed: 10)
+### Time budget
+- [INFO][TIME_OK] Total time fits the limit with sufficient buffer: 9m10s / 10m00s (50s buffer)
+- [INFO][SHARE_OK] Testing + demo share meets the minimum: 43.6% (4m00s, minimum 35%)
+- [INFO][DENSITY_OK] All slides are within bullet and text thresholds
+
+Summary: FAIL 0 / WARN 0 / INFO 3
+```
+
+Command:
+
+```bash
+python tests/test_deck_check.py
+```
+
+Real output (exit code 0):
+
+```text
+
+```
+
+## Capabilities (能力一览)
+
+| Capability | Entry point |
+|---|---|
+| 10 分钟 550s 标准大纲与按题型侧重 | `SKILL.md` + `templates/defense-deck-outline-template.md` |
+| 大纲时长/占比/密度离线核查 | `scripts/deck_check.py`（严格时长格解析、跨页指标冲突 WARN，支持 `--no-demo` 与 `--thesis`） |
+| 随包回归测试 | `tests/test_deck_check.py`（10 项） |
 
 ## Companion Skills
 
-- **capstone-viva-prep** — the Q&A drill pair (slides here, follow-up questions there)
-- **capstone-report-reviewer** — slide data must match the report
+`capstone-topic-advisor` (topic/BOM) · `capstone-proposal-coach` (proposal) · `capstone-report-reviewer` (report) · `capstone-presentation-coach` (slides) · `capstone-viva-prep` (oral drill). Ignore any skill not installed.
 
-## Author
+## Version History (版本记录 / CHANGELOG)
 
-fangcun — embedded engineer.
+- **1.2.0** — 1.2.0: added `deck_check.py` and 10 tests; fixed the old SKILL table (595s, only 5s margin) and template (625s, over 10 min) to 550s with a 50s buffer; added Quick Start, error table, real worked example and FAQ; set English slide guideline to ≤90 words.
+- **1.1.x** — international release line (program-shape variants, ethics/IRB gate, honesty rules).
 
-## License
+## 中文使用说明与定位边界
 
-MIT
+- **定位边界（不用于什么）**：**只出大纲、讲稿要点与防翻车预案，不代做 PPT 文件、不编造图表数据**；幻灯片数值必须与报告一致。 本包**不用于**研究生课题评审标准，也**不用于**与嵌入式/电子信息无关的纯文科或纯商业课题。
+- **标签体系**：输出带 `[FILL IN: ...]`（需自填）、`[VERIFY: ...]`（需自查）、`[SUPERVISOR: ...]`（需导师确认）三类标签，转写为正文前逐条处理。
+- **复核与输出示例**：见上文「Self-Test & Real Output Examples」，所有复核命令与输出均实测可复现；完整输入→输出示例另见 `SKILL.md` 的 Worked Example 与 Quick Start。
+
+## Author & License
+
+Author: fangcun. License: MIT.
+
+| Version | Changes |
+|---|---|
+| 1.4.0 | `deck_check.py` adds trace `--baseline` cross-check (Must missing/target miss/drift, backup slides included) alongside backup-slide handling. |
+| 1.3.0 | `deck_check.py` strict time-column parsing and cross-slide metric conflict warning; poster and recorded demo-video checklists added. |

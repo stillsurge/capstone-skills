@@ -1,31 +1,15 @@
 ---
-name: capstone-viva-prep
-slug: capstone-viva-prep
-examples_zh:
-  - "我的题目是智能药盒，模拟一次答辩追问"
-  - "评委问数据真实性类的题会怎么问"
-  - "答不上来怎么办？"
-examples_en:
-  - "Run a mock viva for my smart pill box capstone project"
-  - "What questions target data authenticity in a defense?"
-  - "How should I handle questions I cannot answer?"
-version: "1.1.1"
-display_name: "Capstone Viva & Defense Q&A Drill (Embedded)"
-display_name_en: "Capstone Viva & Defense Q&A Drill (Embedded)"
-displayName: "Capstone Viva & Defense Q&A Drill (Embedded)"
-description_zh: "工程毕设答辩问答演练（嵌入式方向）：按真实题目与报告定制六类问题库与三层追问链，题型专项题库，通识基础自查，委员会节奏模拟含压力轮与评分复练，诚实话术。不代答不编造。"
-description_en: "Capstone viva/defense Q&A drill: six question categories with follow-up chains, committee simulation, pressure rounds, scoring loops, honesty scripts. Never answers for you. Use when a student prepares for a viva voce, capstone defense questions, or committee follow-ups."
-description: "Capstone viva/defense Q&A drill: six question categories with follow-up chains, committee simulation, pressure rounds, scoring loops, honesty scripts. Never answers for you. Use when a student prepares for a viva voce, capstone defense questions, or committee follow-ups."
-author: fangcun
-agent_created: true
-summary: "Six question categories with follow-up chains, committee simulation, pressure rounds, honesty scripts. Never answers for you."
-
-license: MIT
+name: "capstone-viva-prep"
+description: "Capstone viva/defense Q&A drill: follow-up chains, pressure rounds, scoring pool, citation-familiarity scan and team cross-questioning. Never answers for you. Use for viva voce, capstone or final year project defense prep."
+license: "MIT"
+metadata:
+  author: "fangcun"
+  version: "1.4.0"
+  display_name: "Capstone Viva & Defense Q&A Drill (Embedded)"
+  display_name_en: "Capstone Viva & Defense Q&A Drill (Embedded)"
+  examples_zh: "我的题目是智能药盒，模拟一次答辩追问；评委问数据真实性类的题会怎么问；答不上来怎么办？"
 ---
-
-
-
-# Capstone Viva & Defense Q&A Drill (Embedded)
+# Capstone Viva & Defense Prep
 
 Help undergraduates turn the defense Q&A from "pray they don't ask me" into "every question category has ammunition". Defense scores are rarely decided by slide beauty — they are decided in **two or three rounds of follow-up questioning**: answer well and it reads as "genuinely self-built"; answer badly and the demo before it was wasted.
 
@@ -41,208 +25,121 @@ A viva exists to establish that the work is yours, so this drill never supplies 
 
 ## When to Use This
 
-- **Viva or defense date set**, and you cannot predict what will be asked
-- **A previous Q&A went badly** (interim review, proposal review) and the follow-up chains are still open
-- **Answers collapse at the second layer** of a follow-up
-- **Basics are shaky** (UART frame, I2C pull-ups, `volatile` in an ISR) while the topic depends on them
+Viva date set and unpredictable · collapsed at follow-up layer 2 in reviews · numbers lack a traceable source · shaky basics (UART frame, I2C pull-ups, `volatile`).
 
-## Program-Shape Variants (what you are actually walking into)
-### Step 0 — pin the program shape, then work from it
+## Quick Start
 
-Ask once before anything else: **"which system are you in — US/Canada, UK/Ireland, Australia/NZ,
-continental Europe, or India?"** Record the answer and stop asking. Every threshold below keys off it.
-These are **defaults, not rules**: your course outline wins, and where the two disagree, follow the
-outline and say so out loud [VERIFY: stage names and numbers against your own course outline].
+1. **Confirm your oral format** (program shape + minutes + slides or no slides — see Program-Shape Variants).
+2. **Give three things**: your topic title, 3–5 implemented features, and one summary of real test results (optional at first, but unlocks data-authenticity drills):
+   > Topic: smart medicine box based on STM32. Features: RTC reminder, servo drawer lock, DHT temperature check. Format: US 10-min presentation + Q&A. Mode: drill.
+3. **Answer aloud or in text** — the drill asks **only one main question per turn**, then follows up on *your* answer up to 3 layers, nudges direction if you stall, and scores you 1–5 on three axes.
+4. **Close with an A4 exam-morning card** (use `templates/exam-morning-card-template.md`) and re-drill pooled questions until two consecutive graded attempts average ≥4.0 with every axis ≥4 (no axis ≤3).
 
-| Profile | Oral stage | Typical minutes | Report measured in | Typical length | Interim checkpoint | Ethics body |
-|---|---|---|---|---|---|---|
-| US / CA | presentation + demo + Q&A | 10-15 | pages | 20-40 | design review / progress report | IRB |
-| UK / IE | viva, often with no slides | 45-60 (viva) | words | 8,000-12,000 | interim (formative) feedback | departmental ethics committee |
-| AU / NZ | short presentation + individual questioning | 10 | words | 6,000-15,000 | mid-semester review | HREC (human research ethics) |
-| Continental Europe | Kolloquium, or written-only | 10-20 | pages, plus ECTS workload | module-dependent | interim report | institutional ethics board |
-| India | submission + presentation | 10-15 | pages | 40-80 | semester project review | institutional ethics committee (varies) |
+Multi-round pool bookkeeping (stdlib tracker, no hidden state; input CSV or `--add` one attempt):
 
-**Apply it here:**
-- **Pick the profile row first**, then set the drill: UK/IE gets long unbroken answers plus
-  fundamentals and data-provenance chains (no slides to hide behind); US/CA gets demo-narration and
-  per-member questions; AU/NZ gets conclusion-first discipline under interruption; EU gets either a
-  Kolloquium drill or, with no oral stage, a drill against the report's discussion chapter.
-- **Minutes** come from the profile when unknown, stated as a default to confirm.
-- **Ethics questions** use the profile's body name; for participant-facing topics expect
-  "what approval did you get, and what did participants consent to?" as a certain question.
+```bash
+python scripts/drill_tracker.py --demo --lang en
+python scripts/drill_tracker.py --from-refs ./your_paper.docx --lang en
+python tests/test_drill_tracker.py
+```
 
+## Program-Shape Variants (Step 0 — pin the system first)
 
+Ask once which system the student is in and record it. **Defaults, not rules — the course outline wins** [VERIFY: stage names and dates against your outline]. Terminology map & full profile table: `references/program-shape-profiles.md`.
 
-| System | Format | Drill adjustment |
+| Profile | Oral stage & default minutes | Report & interim checkpoint |
 |---|---|---|
-| US / Canada | Presentation, then panel questions to the room | Weight the demo-narration and team-member questions |
-| UK / Ireland | One-to-one or two-examiner viva, ~1 h, **often no presentation at all** | Weight the fundamentals and data-provenance chains; drill long unbroken answers |
-| Australia / NZ | Short presentation + individual questioning | Keep conclusion-first discipline under interruption |
-| Continental Europe | Kolloquium, or no oral (written + defence of methodology) | Where there is no oral, use this drill on the report's discussion chapter instead |
-| India | Panel questioning after a short talk, often "explain your module line by line" | Weight code-level and circuit-level explanation over design-tradeoff argument |
+| US / Canada | talk + demo + Q&A, 10–15 min | pages 20–40 · design review |
+| UK / Ireland | viva (often **no slides**), ~45–60 min | words 8,000–12,000 · formative feedback |
+| Australia / NZ | short talk + individual Q&A, ~10 min | words 6,000–15,000 · mid-semester review |
+| Continental Europe | Kolloquium 10–20 min, or written-only | pages + ECTS hours · interim report |
+| India | talk + submission, 10–15 min | pages 40–80 · semester review |
 
-## Six High-Frequency Question Categories (examiner's-eye breakdown)
+**Ethics gate (hard rule)**: if anyone besides the builder uses the device or answers its questionnaire, ethics review takes **2–8 weeks** — submit in week 1 parallel with procurement and never collect human data before approval. Too late → bench-only demo with simulated data, stated plainly in the report `[SUPERVISOR: confirm ethics requirement]`.
 
-### 1)  Component justification (frequency ★★★★★)
+**Applied here**: US/CA weights demo narration & individual contribution; UK/IE drills long unbroken answers and data provenance; EU without oral drills the report's discussion chapter; India weights code/wiring line-by-line explanation.
 
-- "Why did you choose component X over Y?"
-- "How did you weigh cost / power / accuracy for this module?"
-- **Answer frame**: requirement constraint → comparison dimension → quantified evidence → conclusion. ("Need to drive 1.2 A with 3.3 V logic → compared L298N, large voltage drop, needs 5 V → chose TB6612")
-- **Follow-up chain**: layer 1, the comparison → layer 2, "if Y goes out of stock, what's your substitute?" → layer 3, "where did you verify X's parameter?" (answer: datasheet page N, measured — must be in the report)
+## Six High-Frequency Question Categories
 
-### 2)  Algorithm rationale (★★★★)
+| Category (weight) | Probes & answer frame | Follow-up chain (3 layers) |
+|---|---|---|
+| 1. Component justification (★★★★★) | "Why X over Y?" Frame: constraint → comparison axis → quantified evidence (e.g. 1.2 A on 3.3 V logic → TB6612 over L298N drop) | Comparison table → substitute if out of stock → which datasheet page/measurement proves it [VERIFY: datasheet page] |
+| 2. Algorithm rationale (★★★★) | "Why this filter / PID gains?" Frame: problem → why method → parameter setting method → effect data | Principle → tuning log evidence → counterfactual ("what breaks without it?") |
+| 3. Data authenticity (★★★★) | "How measured ±0.5 °C, how many trials?" Frame: method → sample size → exact table → error sources | Every number traces to a table — one missing link collapses the chain [FILL IN: report table no.] |
+| 4. Boundary conditions (★★★) | "Sensor dies / power dips?" Frame: protection (watchdog/flyback) → tested bounds → honest untested analysis | Volunteer one real debug boundary bug (symptom→cause→fix) for bonus credibility |
+| 5. Improvement space (★★★) | "Biggest weakness?" Frame: 1–2 specific limits → time/cost trade-off → concrete next step | Never "no shortcomings" or a self-destructive list |
+| 6. Fundamentals (★★★) | UART bits, I2C pull-ups, ADC quantization, `volatile`, PWM, flyback — 30s crisp answers | Core check list in `references/fundamentals-self-check.md` (10 areas incl. SPI/Timer) |
 
-- "Why is your filter designed this way? How did you set the cutoff frequency?"
-- "How did you tune the three PID gains? How do you handle overshoot?"
-- **Answer frame**: the problem being solved → why this method → how key parameters were set (calculated or measured) → effect data.
-- **Follow-up chain**: principle → parameter evidence → what happens without it (counterfactual reasoning).
+## Per-Topic-Type Specialist Bank
 
-### 3)  Data authenticity (★★★★ — examiners' favorite probe)
+Load `references/specialist-question-bank.md` before generating: classify topic type first and give its row **×2 weight**. Examples: car → "differs from kit? / PID tuning record"; wireless → packet loss & reconnect; AI voice → offline vs LLM & failure rate; vision → dataset provenance; host-PC → frame boundaries.
 
-- "How was this ±0.5 °C error measured? Over how many trials?"
-- "How long did the system run continuously? What went wrong midway?"
-- **Answer frame**: test method → sample size → raw data in report chapter X, table Y → error-source analysis.
-- **Red line**: if any number on this chain can't be produced, everything before it collapses. **In drills, walk every number** — every quantified spec in the report must trace to "it's this value in that table".
+## Error & Edge-Case Handling
 
-### 4)  Boundary conditions (★★★)
+| Trigger | Behavior | Next step |
+|---|---|---|
+| "Give me 100 questions with ready answers" | Cap bank at 22–30 (configurable); give frames not recitable prose | Student fills `[FILL IN: ...]` from own work |
+| Student blanks out on turn 1 | Give 3-step directional nudge + example first; honesty script only if still stuck | Attempt nudged reasoning |
+| Student invents data mid-drill | Pause simulation, mark axis 3 = 1 (fatal mine) | Rehearse honest fallback line for that case |
+| Project not running yet / no data | Run justification & fundamentals only; flag data-authenticity as unready | Return after one module outputs logs |
+| No oral stage (EU written-only) or non-engineering interview | Convert to discussion-chapter defense, or decline out-of-scope | Use section-based written defense |
 
-- "What happens at extreme temperature, power loss / strong EMI?"
-- "If the sensor dies / a wire breaks, what does the system do?"
-- **Answer frame**: protections designed in (watchdog / power-fail save / sensor open-circuit detection) → boundaries actually tested → for untested ones, say so honestly and give your analysis approach.
-- **Bonus point**: volunteer one "real boundary problem hit during debugging and how I solved it" — worth more than ten sentences of theory.
+## Drill Mode (core loop)
 
-### 5)  Improvement space (★★★)
+1. **Bank**: 3–4 per category + 4–6 specialist (22–30 total) from real topic/features/report; user overrides win (size 8–10 for single-category special, depth 2 for beginners, gentle mode without interruptions, or continuous 10-question blocks). Minimum input = topic name + program shape (max one combined follow-up; state defaults in one line).
+2. **One question per turn → 3-layer follow-up**: probe the student's own answer. Stall → directional nudge first (never bare honesty script).
+3. **Pressure round (round 2+)**: interrupt ("conclusion only"), double questions, out-of-report probes — debrief separates content gaps from nervousness.
+4. **Score & re-drill**: axes are integers 1–5; decide on exact totals (never round to 0.5 first). Enter pool if average <3.0 (sum <9) or any axis ≤2; clear only after **2 consecutive attempts with total ≥12 and min axis ≥4** (a non-qualifying attempt resets the streak).
 
-- "What are this design's shortcomings? What would you change redoing it?"
-- **Answer frame**: honestly 1–2 items (real, specific) → but stress "why that trade-off at the time" (time/cost constraints) → a concrete improvement path.
-- **Never**: "no shortcomings" (fake) or a self-flagellating list (suicide).
+| Axis | 1–2 (collapse) | 3 (baseline) | 4–5 (ready) |
+|---|---|---|---|
+| Clear conclusion | Rambling, no position in 1 min | Conclusion by 15s, slight drift | First sentence is conclusion, ≤3 tight supports |
+| Solid evidence | No numbers or source-less claims | Data present, source/table unclear | Exact report table + condition + error source |
+| No new mines | Invents data or adds shaky tangents | Stays in scope, honest when unsure | Clean bounds; no volunteered weak hooks |
 
-### 6)  Fundamentals (★★★ — the disaster zone for weak basics)
+## Worked Example (one complete drill loop)
 
-- Course concepts tightly coupled to the topic: comms protocol details (I2C timing / UART frame format), C language (volatile / global variables in ISRs), circuits (pull-up sizing / flyback diodes).
-- **Examiners use these to verify whether the student really built it** — list the topic's core concepts before the drill and walk every one.
+Scenario: US capstone, STM32 medicine box (RTC reminder, servo lock).
 
-## Per-Topic-Type Question Bank (eight topic types, listed below — different types get asked completely different things)
+1. **Main Q (alone)**: *"How do you ensure the 8 AM reminder stays on time, and what is your RTC drift per week?"*
+2. **Student**: "The RTC triggers at 8 AM daily — it's been accurate enough in testing."
+3. **L1 follow-up**: "External 32.768 kHz crystal or internal RC? How many seconds per week of error?"
+4. **Student stalls**: "Don't know the ppm, didn't measure a full week."
+5. **Directional nudge**: "Check three things: (a) schematic for a 32.768 kHz crystal label, (b) `RTCCLK` source line in clock config, (c) did the clock shift after 3 days on battery? Answer from those."
+6. **Student retry**: "Internal LSI RC, no crystal. We only watched 2 days on USB and never computed ppm drift."
+7. **Score**: Conclusion `4` · Evidence `2` (no ppm math, no 7-day log) · No mines `3` → avg `3.0` with axis ≤2 = **re-drill list**.
+8. **Target skeleton (fill real facts, never invent)**: *"RTC is clocked by [FILL IN: LSE/LSI] with [FILL IN: ppm] budget = [VERIFY: ppm×0.6048] s/week, plus manual sync; we verified over [FILL IN: real hours], and a 7-day drift run is queued."* Re-drill next round until cleared.
 
-| Topic type | High-risk specialist questions (unanswered = certain follow-up) | Drill focus |
-|----------|--------------------------------|----------|
-| Classic control / environment sensing | "How is this different from a retail product?" "Why is the accuracy this number?" | Increment line + data chain |
-| Robot car | "How is this different from the kit?" "How were PID gains tuned?" | Increment line + tuning record (a tuning log is ammunition) |
-| Wireless networking | "How do you handle packet loss / disconnection?" "Why this protocol over that one?" | Comms mechanism + protocol comparison |
-| AI voice | "Why offline recognition vs an online LLM?" "What's the recognition rate, and where does it fail?" | Trade-off + rate data + failure cases |
-| Machine vision | "Where did training data come from?" "What's the misclassification rate and how was it reduced?" | Dataset provenance + quantified metrics |
-| Host-PC + MCU pair | "How was the protocol designed?" "How do you handle message boundaries and lost packets?" | Frame format + fault tolerance |
-| Motion control | "How were parameters determined?" "What about oscillation?" | Before/after tuning curves |
-| Signal processing / biomedical | "Why this sampling rate?" "What are the error sources?" | Sampling theorem + error chain |
+## Honesty Scripts, Answer Frame & Exam-Morning Card
 
-**Bank generation rule**: classify the user's topic first (or its multi-type combination); specialist questions get ×2 weight.
+- **Universal frame**: conclusion first (one sentence) → evidence (table / datasheet page / measured value) → don't volunteer shaky tangents → use honesty fallback if unknown.
+- **Honesty script**: *"I didn't test that boundary deeply during design; my preliminary analysis is XX (reason live), and I'll verify it right after."* Variants: challenged data → "chapter X table Y, method XX — happy to re-measure"; out of scope → "outside scope; current understanding is XX, needs verification".
+- **Exam-morning card**: compress justification modules, every spec value+source-table, and 2 fixed limitations onto one A4 (`templates/exam-morning-card-template.md`).
 
-## Fundamentals Self-Check (check against the topic's tech stack; walk every item)
+## Annotation System
 
-Every technique the topic uses maps to basics that must come out instantly — examiners judge "did they really build it" by these:
+Keep three tags on frames: `[FILL IN: ...]` (your data/logs/table numbers), `[VERIFY: ...]` (number traces to report table), `[SUPERVISOR: ...]` (innovation claim & confidentiality limits — sensitive data stays out of public slides). Scope: undergraduate embedded/electronics/mechatronics/IoT with a working system — not job interviews, not pre-build projects.
 
-- **UART**: baud rate / start-stop bits / parity? What does a baud mismatch look like?
-- **I2C**: timing (start/stop/ACK)? Why pull-ups, and how sized? Address conflicts?
-- **ADC**: resolution / reference voltage / sample-rate relationship? Quantization error?
-- **Interrupts**: why no delay inside an ISR? When is volatile mandatory? How were priorities set?
-- **PWM**: how was frequency chosen (motor whine / LED flicker)? Duty cycle vs output?
-- **FreeRTOS**: inter-task comms (queues / semaphores)? What's priority inversion, how prevented?
-- **Motors**: why a flyback diode on the driver? H-bridge in one sentence?
-- **Battery power**: how was consumption budgeted? How is low-power mode entered?
+## Companion Skills (use only if installed)
 
-The list above is the **core eight**; the bundled checklist adds **SPI** and **Timer** — walk those as well when the topic uses them.
+Sister `capstone-*` skills ship together in **Capstone Mentor** or standalone; ignore names not installed:
+`capstone-topic-advisor` (topics/BOM) · `capstone-proposal-coach` (proposal) · `capstone-report-reviewer` (report) · `capstone-presentation-coach` (slides) · `capstone-viva-prep` (oral drill).
 
-**Drill rule**: every item must be answered within 30 seconds; anything missed is flagged "must fix before the defense" — these collapse at follow-up layer one.
+## Bundled Assets (load on demand)
 
-## Drill Mode
-
-1. **Generate the bank**: fix the program shape (Step 0) first, then draw from the user's topic / report summary / system features — 3–4 questions from each of the six categories + 4–6 topic-specific questions, 22–30 total, each tagged with probability and collapse risk
-2. **Consecutive follow-up drill**: simulate committee pacing — main question first, then **follow up on the user's own answer** (real examiner behavior: the next question comes from your answer), three layers deep, pressure rising
-   **Stall guidance (mandatory before the honesty script)**: when the user freezes or collapses on a question, do NOT jump straight to the honesty script — first give a directional nudge: "think along XX → did you hit YY during design/debugging → recall ZZ (which datasheet page / which test run)". Push the thought half a step forward, with one concrete example (for a PID topic: "recall whether tuning Kp oscillated first or lagged first — show the before/after tuning curves"). Only if the user still can't pick it up, fall back to the honesty script. Never hand over a bare honesty line as the first response to a stall.
-
-3. **Pressure round** (from the second round): deliberately interrupt long answers ("just the conclusion"), ask two questions in a row (tests triage), ask about things not in the report (tests the honesty scripts)
-4. **Per-question debrief**: answer structure (conclusion-first or rambling) / evidence sufficiency / whether the answer exposed new mines (saying too much invites follow-ups)
-5. **Scoring & re-drill**: each question scored 1–5 on three axes (clear conclusion / solid evidence / no new mines); collapsed questions enter the re-drill list until scoring ≥4 in two consecutive rounds
-
-## Configurable Options (the user decides, not the defaults)
-
-Defaults are starting points; change them the moment the user asks:
-
-- **Bank size**: default 22–30 questions (3–4 per category + 4–6 topic-specific). "Only drill data authenticity" → cut the other categories, run an 8–10 question special.
-- **Follow-up depth**: default 3 layers. Weaker self-assessed users ("I'm nervous") → drop to 2 layers; build the answer trunk first, deepen later.
-- **Pressure intensity**: default interrupt/double-question rounds from round two. "Don't be harsh, let me organize my answers first" → switch pressure rounds to gentle probing, no deliberate interruption.
-- **Pacing**: default per-question debrief. Defense imminent → "continuous mode": answer 10 questions in a row, then one consolidated debrief — closer to the real room.
-
-Once changed, all subsequent rounds follow the new config; never silently revert to defaults.
-
-## Handling Incomplete Input (friendly, not an interrogation)
-
-Users often open with just "run a mock defense for me". Rules:
-
-- **Minimum viable input = the topic name**. With a topic you can already generate the six generic categories plus that topic-type's high-risk questions. Missing report summary / system details → assume by topic type, state it up front in one line: "Generated from a XX-type assumption — tell me your actual features and I'll swap in specific questions."
-- **One combined follow-up at most**: pack everything missing into a single message. No answer → proceed on defaults. Never turn the opening into an interrogation.
-- **New info mid-drill** (e.g. the user pastes their abstract): swap generic questions for topic-specific ones on the fly; keep progress, never restart.
-
-## The Honesty Scripts (mandatory teaching)
-
-> "I didn't test that deeply during the design. My preliminary analysis is XX (reasoning live); I'll verify and add it after the defense."
-
-**Why honesty beats bluffing**: examiners have seen every kind of improvisation; being caught faking is an instant fail. Honesty + a live analysis approach = visible engineering thinking, which actually scores. **The only unforgivable move is inventing data or claiming tests you never ran.**
-
-**Script variants** (pick by scenario):
-
-- Data challenged → "That figure is in chapter X, table Y; the method was XX. Happy to re-measure it live if useful."
-- Test never run → the standard script above
-- Out of scope → "That's beyond this design's scope. My current understanding is XX; a firm conclusion needs further verification."
-
-## Universal Answer Frame (applies to every question)
-
-1. **Conclusion first** (one sentence, no winding): "My approach is XX"
-2. **Then evidence** (data / datasheet / measurement): "based on measured results XX / datasheet page N"
-3. **Be careful leaving hooks**: saying more invites more — cover the question, don't volunteer shaky extensions
-4. **When you can't catch it**: back to the honesty scripts; never improvise facts
-
-## Exam-Morning Card
-
-After drilling, compress three question types into **one A4 card** (each question three lines: question / one-line conclusion / one supporting number) and walk it while waiting:
-
-1. Component justification questions (one line per module)
-2. Data authenticity questions (every quantified spec: value + source table)
-3. "Limitations & improvements" (fixed 2 items, memorized)
-
-## Annotation System (same standard as the other capstone skills)
-
-In question banks and answer frames, mark what the user must supply with three tags: [FILL IN: what] (real test data, tuning records)[VERIFY: how] (check report data provenance)[SUPERVISOR: confirm] (innovation wording, confidentiality limits — **for restricted projects, sensitive data stays out of the public defense**).
-
-
-## Companion Skills (full capstone pipeline)
-
-> The skill names below **may or may not be installed**. The five `capstone-*` skills travel together
-> only inside the Capstone Mentor expert; a standalone install carries just this one file, and anything
-> outside the `capstone-*` prefix is a separate product. If a named skill is not installed, ignore that
-> line — never offer the student a capability you cannot reach.
-
-- **Topic / feasibility** → capstone-topic-advisor (topic provenance shapes the question bank)
-- **Proposal** → capstone-proposal-coach (proposal-defense questions come from here)
-- **Report** → capstone-report-reviewer (data-authenticity drills trace to the report's tables)
-- **Slides** → capstone-presentation-coach (the drill pair: that one for slides, this one for follow-ups)
-
-## When NOT to Use It
-
-- **The project does not run yet** — no drill substitutes for a working demo; fix the build first
-- **Report data has no traceable source** — the data-authenticity category assumes every number points at a table; resolve that with capstone-report-reviewer before drilling
-- **Interviews unrelated to your project** (job or graduate admission) — different question formats and no rig to defend
-- **Graduate-level vivas** — different examination standards and expectations
-
-## Bundled Assets (load on demand, don't bloat context)
-
-- `{baseDir}/references/fundamentals-self-check.md` — ten tech-stack areas, 30-second answers (walk before drilling; it adds SPI and Timer to the eight core items above)
-- `{baseDir}/templates/exam-morning-card-template.md` — A4 waiting-room card (justification / data / limitations sections)
+- `references/fundamentals-self-check.md` · `references/specialist-question-bank.md` · `references/program-shape-profiles.md`
+- `references/team-viva-and-literature-drill.md` (group cross-questions; proposal vs midterm vs final drills)
+- `templates/exam-morning-card-template.md` · `scripts/drill_tracker.py` · `examples/demo_drill_history.csv` · `tests/test_drill_tracker.py`
 
 ## Hard Rules
 
-1. **Questions must come from the real project**: gather topic / feature list / report summary before generating — no generic question banks
-2. **Never answer for the user**: answer frames and thought organization only; the actual answers must be filled from the user's real work — **an answer handed to you collapses at follow-up layer two**
-3. **Data consistency**: any suspicious number found during drills (no traceable source) gets flagged for the user to re-check the report — fix before the defense
-4. **Pressure with proportion**: pressure-round interruptions simulate reality, but the debrief must separate "content problems" from "nervousness problems" — the latter gets rehearsal advice, not tutoring
-5. Every drill ends with the reminder: **compress the high-frequency questions (justification / data / limitations) onto a card and walk it before the defense; when you can't answer, be honest — never invent**
+Questions come from the real project; never hand over answers to memorize (they collapse at layer 2); flag untraceable numbers for fixing before defense; pressure must debrief content vs nerves; end with **honesty beats bluffing — never invent**.
+
+## FAQ (Frequently Asked Questions)
+
+1. **Will you give me a script of answers to memorize the night before?** No. Memorized AI answers collapse at layer-2 follow-ups, and reciting AI prose can breach assessment rules. I give question banks, three-step nudges and answer *frames*; the content comes from your build.
+2. **Why does the drill ask only one question at a time?** Because real panels react to what you just said. Asking five questions at once lets you answer the easy ones and skip the trap; one-at-a-time forces real follow-up chains and trains pacing.
+3. **What happens when I blank out during practice?** You get a directional nudge first (where to look in your schematic/datasheet/debug memory, plus one concrete example). Only if that still fails do we rehearse the honest fallback line — bluffing is never coached.
+4. **How are scores calculated, and when is a question "cleared"?** Three axes (clear conclusion, solid evidence, no new mines), each integer 1–5. Average <3.0 or any axis ≤2 lands in the pool; it clears only after **two consecutive graded attempts averaging ≥4.0 with every axis ≥4**. Track multi-round history with `python scripts/drill_tracker.py ./history.csv`.
+5. **My program has no slides at all (UK/Irish viva). Is this drill still useful?** Especially useful — Step 0 switches to long unbroken argument chains, fundamentals and data-provenance drills tied directly to your dissertation pages.
+6. **Can you drill me on literature theory or non-engineering topics?** It is calibrated to embedded/electronics/mechatronics/IoT undergraduate projects. Graduate-level research vivas and non-technical interviews follow different rules (see When NOT to Use It).
