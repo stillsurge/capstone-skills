@@ -4,7 +4,7 @@ description: "Capstone/FYP proposal coach: section frameworks, scope baseline (M
 license: "MIT"
 metadata:
   author: "fangcun"
-  version: "1.4.0"
+  version: "1.4.1"
   display_name: "Capstone Proposal Coach (Embedded)"
   display_name_en: "Capstone Proposal Coach (Embedded)"
   examples_zh: "题目是自动浇花系统，12月20日交开题，帮我搭框架；文献综述怎么写？去哪找文献；开题答辩老师会问什么？"

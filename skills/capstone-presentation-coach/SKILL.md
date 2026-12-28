@@ -4,7 +4,7 @@ description: "Defense presentation coach: 8-12 slide outlines (550s for 10 min),
 license: "MIT"
 metadata:
   author: "fangcun"
-  version: "1.4.0"
+  version: "1.4.1"
   display_name: "Capstone Presentation Coach (Embedded)"
   display_name_en: "Capstone Presentation Coach (Embedded)"
   examples_zh: "10分钟答辩，帮我排一下PPT结构和时间；现场演示怕翻车怎么准备；答辩PPT放哪些内容老师才认可"

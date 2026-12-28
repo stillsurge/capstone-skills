@@ -4,7 +4,7 @@ description: "Capstone/FYP topic advisor: three-tier candidates, cliche blacklis
 license: "MIT"
 metadata:
   author: "fangcun"
-  version: "1.4.0"
+  version: "1.4.1"
   display_name: "Capstone Topic Advisor (Embedded)"
   display_name_en: "Capstone Topic Advisor (Embedded)"
   examples_zh: "电子信息专业有STM32板，预算150元，帮我出几个毕业设计题目；循迹小车是不是太烂大街了？怎么改造才有亮点；这个capstone题目可行吗？帮我做个体检"

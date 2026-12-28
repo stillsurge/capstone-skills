@@ -4,7 +4,7 @@ description: "Capstone viva/defense Q&A drill: follow-up chains, pressure rounds
 license: "MIT"
 metadata:
   author: "fangcun"
-  version: "1.4.0"
+  version: "1.4.1"
   display_name: "Capstone Viva & Defense Q&A Drill (Embedded)"
   display_name_en: "Capstone Viva & Defense Q&A Drill (Embedded)"
   examples_zh: "我的题目是智能药盒，模拟一次答辩追问；评委问数据真实性类的题会怎么问；答不上来怎么办？"

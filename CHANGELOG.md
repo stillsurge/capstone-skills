@@ -2,6 +2,18 @@
 
 All notable changes to `capstone-skills` are documented here.
 
+## [1.4.1] - 2026-12-28
+
+### Security / Fixed
+
+- Offline checkers refuse `--out` / `--svg-out` / `--export-baseline` destinations that overlap input sources or other outputs (even with `--force`), and refuse overwriting existing non-input output files unless `--force` is explicit; atomic writes now use unique temporary files (`tempfile.mkstemp`).
+- `repo_check.py` no longer reads `.env` file contents and rejects report paths inside the inspected repository; synthetic demo data labeling and micro-unit source escaping cleaned up.
+
+### Changed
+
+- Skill versions unified to 1.4.1; coaching-only and academic-integrity boundaries preserved.
+
+
 ## [1.4.0] - 2026-12-16
 
 ### Added
