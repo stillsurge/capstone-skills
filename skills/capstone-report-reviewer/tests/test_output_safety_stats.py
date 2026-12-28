@@ -59,6 +59,17 @@ class OutputSafetyTest(unittest.TestCase):
         self.assertEqual(rc, 0, e)
         self.assertIn("Synthetic demo", self._read(svgp))
 
+    def test_custom_title_still_marks_demo_synthetic(self):
+        import json as _json
+        svgp = os.path.join(self.dir, "custom.svg")
+        rc, out, e = run_cli(["--demo", "--lang", "en", "--title", "My Real Experiment Title", "--svg-out", svgp, "--format", "json"])
+        self.assertEqual(rc, 0, e)
+        self.assertIn("Synthetic demo data", self._read(svgp))
+        d = _json.loads(out)
+        self.assertTrue(d.get("syntheticDemo"), d.keys())
+        _rc2, out2, _e2 = run_cli(["--demo", "--lang", "en", "--title", "Custom"])
+        self.assertIn("Synthetic demo data", out2)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -103,7 +103,7 @@ def _try_float(s):
         return None
 
 
-def analyze(csv_path, group_col="", value_col="", kind="auto", target=None, lang=DEFAULT_LANG, title="", xlabel="", ylabel=""):
+def analyze(csv_path, group_col="", value_col="", kind="auto", target=None, lang=DEFAULT_LANG, title="", xlabel="", ylabel="", synthetic=False):
     T = L[lang]
     headers, raw_rows = read_csv(csv_path)
     hstrip = [h.strip() for h in headers]
@@ -183,8 +183,9 @@ def analyze(csv_path, group_col="", value_col="", kind="auto", target=None, lang
         stats_rows.append({"label": T["group"], "n": len(series), "mean": mn, "sd": sd, "min": min(series), "max": max(series), "devPct": dev_pct})
         mode = "line"
 
-    svg_str = make_svg_svg(stats_rows, series, mode, target, title, xlabel, ylabel, lang)
+    svg_str = make_svg_svg(stats_rows, series, mode, target, title, xlabel, ylabel, lang, synthetic=synthetic)
     return {
+        "syntheticDemo": bool(synthetic),
         "mode": mode, "valueCol": hstrip[v_idx], "groupCol": hstrip[g_idx] if (g_idx is not None and mode == "bar") else "",
         "target": target, "skippedRows": skipped, "hasSingleSampleGroup": has_sd1,
         "rows": stats_rows, "series": series, "svg": svg_str,
@@ -201,7 +202,7 @@ def _nice_bounds(vmin, vmax):
     return lo, hi
 
 
-def make_svg_svg(stats_rows, series, mode, target, title, xlabel, ylabel, lang):
+def make_svg_svg(stats_rows, series, mode, target, title, xlabel, ylabel, lang, synthetic=False):
     W, H = 720, 420
     Lp, Rp, Tp, Bp = 70, 30, 56, 64
     pw, ph = W - Lp - Rp, H - Tp - Bp
@@ -276,6 +277,9 @@ def make_svg_svg(stats_rows, series, mode, target, title, xlabel, ylabel, lang):
             parts.append(f'<circle cx="{xx:.1f}" cy="{yy:.1f}" r="3.5" fill="#3b6fb6"/>')
         if n > 1:
             parts.insert(6, f'<polyline points="{" ".join(pts)}" fill="none" stroke="#3b6fb6" stroke-width="2"/>')
+    if synthetic:
+        _syn_label = ("Synthetic demo data - not measured evidence" if lang == "en" else "合成演示数据（非实测数据）")
+        parts.append(f'<text x="{W-14}" y="{H-14}" text-anchor="end" font-size="12" font-weight="bold" font-family="Arial, Microsoft YaHei, sans-serif" fill="#8a4b00">{escape(_syn_label)}</text>')
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
 
@@ -283,6 +287,8 @@ def make_svg_svg(stats_rows, series, mode, target, title, xlabel, ylabel, lang):
 def format_report(rep, path_label, svg_saved_path, lang):
     T = L[lang]
     lines = [f"# {T['title']}", "", f"- {T['file']}: {path_label}", f"- SVG mode: {rep['mode']}, value={rep['valueCol']}"]
+    if rep.get("syntheticDemo"):
+        lines.append("- [DEMO] Synthetic demo data (generated for demonstration only, not user measurements)" if lang == "en" else "- [演示] 合成演示数据（仅用于功能演示，非真实测量数据）")
     if rep["skippedRows"]:
         lines.append(f"- [WARN][STATS_SKIPPED_ROWS] {T['STATS_SKIPPED_ROWS']}: {rep['skippedRows']}")
     lines.append("")
@@ -405,7 +411,7 @@ def main(argv=None):
         _guard_out(args.svg_out, [csv_path] + ([args.out] if args.out else []), args.force, err_cls=StatsError)
         _guard_out(args.out, [csv_path] + ([args.svg_out] if args.svg_out else []), args.force, err_cls=StatsError)
         rep = analyze(csv_path, group_col=group, value_col=value, kind=args.kind, target=target, lang=args.lang,
-                      title=args.title, xlabel=args.xlabel, ylabel=args.ylabel)
+                      title=args.title, xlabel=args.xlabel, ylabel=args.ylabel, synthetic=bool(args.demo))
         import xml.etree.ElementTree as ET
         ET.fromstring(rep["svg"])  # validate SVG XML before reporting success
         svg_saved = ""

@@ -2,6 +2,18 @@
 
 All notable changes to `capstone-skills` are documented here.
 
+## [1.4.2] - 2026-12-28
+
+### Security / Fixed
+
+- `trace_check.py --export-baseline` now honors the same explicit overwrite rule as other outputs: existing baseline files require `--force` and are never silently replaced.
+- `stats_chart.py --demo` always renders a non-removable synthetic-data watermark in SVG and `syntheticDemo: true` provenance in JSON/text reports, even when a custom `--title` is supplied; mentor walkthrough guide passes `--force` explicitly when re-exporting its demo baseline.
+
+### Changed
+
+- `capstone-report-reviewer` / `grad-project-thesis-writer` updated to 1.4.2; aggregate plugin metadata at 1.4.2.
+
+
 ## [1.4.1] - 2026-12-28
 
 ### Security / Fixed

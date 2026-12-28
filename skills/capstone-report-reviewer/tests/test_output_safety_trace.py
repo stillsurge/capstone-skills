@@ -60,6 +60,16 @@ class OutputSafetyTest(unittest.TestCase):
         self.assertEqual(rc, 0, e)
         self.assertTrue(os.path.isfile(bp) and os.path.isfile(op))
 
+    def test_existing_baseline_file_requires_explicit_force(self):
+        bp = self._write("base.json", "OLD-BASELINE")
+        rc1, _o1, e1 = run_cli(["--demo", "--export-baseline", bp])
+        self.assertEqual(rc1, 2)
+        self.assertIn("[out_exists]", e1, e1)
+        self.assertEqual(self._read(bp), "OLD-BASELINE")
+        rc2, _o2, e2 = run_cli(["--demo", "--export-baseline", bp, "--force"])
+        self.assertEqual(rc2, 0, e2)
+        self.assertNotEqual(self._read(bp), "OLD-BASELINE")
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

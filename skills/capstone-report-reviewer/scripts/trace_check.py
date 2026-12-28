@@ -410,7 +410,7 @@ def main(argv=None):
     try:
         path = os.path.normpath(DEMO_FILE) if (args.demo or not args.file) else args.file
         _guard_out(args.out, [path] + ([args.export_baseline] if args.export_baseline else []), args.force, err_cls=TraceError)
-        _guard_out(args.export_baseline, [path] + ([args.out] if args.out else []), True, err_cls=TraceError)  # derived baseline is regenerable; input guard above is never bypassed
+        _guard_out(args.export_baseline, [path] + ([args.out] if args.out else []), args.force, err_cls=TraceError)
         rows = load_rows(path)
         summary, issues = evaluate(rows)
         baseline = build_baseline(rows)
