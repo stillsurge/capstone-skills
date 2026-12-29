@@ -2,6 +2,13 @@
 
 All notable changes to `capstone-skills` are documented here.
 
+## [1.4.3] - 2026-12-29
+
+### Changed
+
+- Sync the five capstone skills from workstation `src/intl` (test-suite alignment in `capstone-report-reviewer`); aggregate plugin metadata bumped to 1.4.3.
+
+
 ## [1.4.2] - 2026-12-28
 
 ### Security / Fixed

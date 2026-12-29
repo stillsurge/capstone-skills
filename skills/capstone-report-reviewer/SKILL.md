@@ -4,7 +4,7 @@ description: "Capstone report structure reviewer: evidence-chain review, offline
 license: "MIT"
 metadata:
   author: "fangcun"
-  version: "1.4.2"
+  version: "1.4.3"
   display_name: "Capstone Report Structure Reviewer (Embedded)"
   display_name_en: "Capstone Report Structure Reviewer (Embedded)"
   examples_zh: "报告框架怎么搭？六章结构帮我列一下；测试章节的数据怎么组织才可信；查重率太高怎么办"
